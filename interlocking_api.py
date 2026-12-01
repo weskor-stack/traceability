@@ -55,7 +55,7 @@ def call_interlocking_api_with_retry(serial_number=None, is_station_10=False, ma
     if not interlocking_url:
         error_msg = "No se ha configurado la URL de INTERLOCKING en la base de datos"
         logging.error(error_msg)
-        return False, error_msg, None, None, 0, 0
+        return False, error_msg, None, None, 0, 0, 0,0
     
     attempts = 0
     last_error = None
@@ -181,9 +181,9 @@ def call_interlocking_api_with_retry(serial_number=None, is_station_10=False, ma
     final_error = f"Todos los {max_retries} intentos fallaron. Último error: {last_error}"
     logging.error(final_error)
     try:
-        return False, final_error, response_data, response.status_code, attempts, 0, json_data, response_data, succes_data
+        return False, final_error, response_data, response.status_code, attempts, response_time_ms, json_data, succes_data
     except:
-        return False, final_error, "Please check the connection between the 'endpoints', as communication cannot be established.", None, attempts, 0, None, succes_data
+        return False, "Please check the connection between the 'endpoints', as communication cannot be established.", None, None, attempts, response_time_ms, None, False
 
 def validate_piece(serial_number, max_retries=None, retry_delay=None):
     """

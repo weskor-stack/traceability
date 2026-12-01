@@ -997,7 +997,7 @@ def worker(conn, addr):
 
                             print(succes_data)
 
-                            if succes_data == "true":
+                            if succes_data == True:
                                 pantalla_final = (f"Command received-> {comando_completo} part: {pcb}\nCommand PASSED\n✅ INTERLOCKING validation PASSED (after {attempts} attempt(s)):\nJSON:\n {json.dumps(json_data, indent=4, ensure_ascii=False)}\nMessage: {interlocking_message}\nResponse:{json.dumps(response_data, indent=4, ensure_ascii=False)}\n"
                                     f"✅ INTERLOCKING validation PASSED (after {attempts} attempt(s)):\nJSON:\n{json.dumps(json_data, indent=4)}\nMessage:{interlocking_message}\n Response:{json.dumps(response_data, indent=4)}\n")
                                 safe_insert(pantalla_final, "green")
@@ -1038,8 +1038,7 @@ def worker(conn, addr):
                                 red_label.configure(image=image_red)
 
                             else:
-                                pantalla_final = (f"Command received-> {comando_completo} part: {pcb}\nCommand FAILED - ❌ INTERLOCKING validation FAILED after {attempts} intentos (Time: {response_time_ms} ms):\nJSON:\n {json.dumps(json_data, indent=4, ensure_ascii=False)}\nMessage:{interlocking_message}\nResponse:{json.dumps(response_data, indent=4, ensure_ascii=False)}"
-                                                f"❌ INTERLOCKING validation FAILED after {attempts} intentos (último tiempo: {response_time_ms} ms):\nJSON:\n {json.dumps(json_data, indent=4, ensure_ascii=False)}\nMessage:{interlocking_message}\nResponse:{json.dumps(response_data, indent=4, ensure_ascii=False)}")
+                                pantalla_final = (f"Command received-> {comando_completo} part: {pcb}\nCommand FAILED\n❌ INTERLOCKING validation FAILED after {attempts} intentos (Time: {response_time_ms} ms)\nJSON:\n {json.dumps(json_data, indent=4, ensure_ascii=False)}\nMessage:{interlocking_message}\nResponse:{json.dumps(response_data, indent=4, ensure_ascii=False)}")
                                     
                                 # Registrar fallo en bitácora con tiempo
                                 conexionBitacora.event("ILK-002", f"INTERLOCKING validation FAILED for ISN: {pcb})", month, day)
